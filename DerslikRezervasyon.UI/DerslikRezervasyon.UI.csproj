@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DerslikRezervasyon.Entities\DerslikRezervasyon.Entities.csproj" />
+    <ProjectReference Include="..\DerslikRezervasyonu.BLL\DerslikRezervasyonu.BLL.csproj" />
+    <ProjectReference Include="..\DerslikRezervasyonu.DAL\DerslikRezervasyonu.DAL.csproj" />
+  </ItemGroup>
+
+</Project>
