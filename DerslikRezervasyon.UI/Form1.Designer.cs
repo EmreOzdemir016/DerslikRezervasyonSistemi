@@ -1,4 +1,5 @@
-﻿namespace DerslikRezervasyon.UI
+﻿#nullable enable
+namespace DerslikRezervasyon.UI
 {
     partial class Form1
     {
