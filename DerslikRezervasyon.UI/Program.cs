@@ -3,6 +3,7 @@ using System.Windows.Forms;
 using DerslikRezervasyon.Entities;
 using DerslikRezervasyonu.BLL;
 using DerslikRezervasyonu.DAL;
+using MySqlConnector;
 
 namespace DerslikRezervasyon.UI
 {
@@ -13,13 +14,36 @@ namespace DerslikRezervasyon.UI
         {
             ApplicationConfiguration.Initialize();
 
-            IDerslikDeposu derslikDeposu = new BellekDerslikDeposu();
-            IRezervasyonDeposu rezervasyonDeposu = new BellekRezervasyonDeposu(derslikDeposu);
+            try
+            {
+                MySqlVeritabani veritabani = new MySqlVeritabani();
+                veritabani.VeritabaniniHazirla();
 
-            DerslikYonetici derslikYonetici = new DerslikYonetici(derslikDeposu, rezervasyonDeposu);
-            RezervasyonYonetici rezervasyonYonetici = new RezervasyonYonetici(rezervasyonDeposu, derslikDeposu);
+                IDerslikDeposu derslikDeposu = new MySqlDerslikDeposu(veritabani);
+                IRezervasyonDeposu rezervasyonDeposu = new MySqlRezervasyonDeposu(veritabani);
 
-            Application.Run(new Form1(derslikYonetici, rezervasyonYonetici));
+                DerslikYonetici derslikYonetici = new DerslikYonetici(derslikDeposu, rezervasyonDeposu);
+                RezervasyonYonetici rezervasyonYonetici = new RezervasyonYonetici(rezervasyonDeposu, derslikDeposu);
+
+                Application.Run(new Form1(derslikYonetici, rezervasyonYonetici));
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show(
+                    $"MySQL baðlantý hatasý ({ex.Number}): {ex.Message}\n\n" +
+                    "Að/VPN baðlantýnýzýn açýk olduðundan ve dbconfig.json bilgilerinin doðru olduðundan emin olun.",
+                    "Veritabaný Baðlantý Hatasý",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Uygulama baþlatýlýrken bir hata oluþtu:\n\n{ex.Message}",
+                    "Baþlatma Hatasý",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }

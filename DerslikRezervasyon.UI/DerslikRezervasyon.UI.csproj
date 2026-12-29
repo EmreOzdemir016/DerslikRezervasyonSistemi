@@ -14,4 +14,10 @@
     <ProjectReference Include="..\DerslikRezervasyonu.DAL\DerslikRezervasyonu.DAL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="dbconfig.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

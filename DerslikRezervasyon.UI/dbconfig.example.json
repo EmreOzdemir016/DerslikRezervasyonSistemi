@@ -1,0 +1,7 @@
+{
+    "Server": "SUNUCU_ADRESI",
+    "Port": 3306,
+    "Database": "VERITABANI_ADI",
+    "UserId": "KULLANICI_ADI",
+    "Password": "PAROLA"
+}
