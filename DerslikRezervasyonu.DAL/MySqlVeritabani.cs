@@ -37,7 +37,7 @@ namespace DerslikRezervasyonu.DAL
             MySqlConnectionStringBuilder builder = new MySqlConnectionStringBuilder
             {
                 Server = ayar.Server.Trim(),
-                Port = ayar.Port > 0 ? ayar.Port : 30306u,
+                Port = ayar.Port > 0 ? ayar.Port : 3306u,
                 Database = ayar.Database.Trim(),
                 UserID = ayar.UserId.Trim(),
                 Password = ayar.Password ?? string.Empty,
@@ -127,7 +127,7 @@ namespace DerslikRezervasyonu.DAL
         private sealed class BaglantiAyarlari
         {
             public string Server { get; set; } = string.Empty;
-            public uint Port { get; set; } = 30306;
+            public uint Port { get; set; } = 3306;
             public string Database { get; set; } = string.Empty;
             public string UserId { get; set; } = string.Empty;
             public string Password { get; set; } = string.Empty;

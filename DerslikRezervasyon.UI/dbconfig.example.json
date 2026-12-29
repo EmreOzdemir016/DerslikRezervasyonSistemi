@@ -1,7 +1,7 @@
 {
-    "Server": "172.21.54.250",
-    "Port": 30306,
-    "Database": "db_OGRENCI_NUMARANIZ",
-    "UserId": "OGRENCI_NUMARANIZ",
-    "Password": "SIFRENIZ"
+    "Server": "SUNUCU_ADRESI",
+    "Port": 3306,
+    "Database": "VERITABANI_ADI",
+    "UserId": "KULLANICI_ADI",
+    "Password": "PAROLA"
 }

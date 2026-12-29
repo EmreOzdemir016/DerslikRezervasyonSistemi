@@ -31,7 +31,7 @@ namespace DerslikRezervasyon.UI
             {
                 MessageBox.Show(
                     $"MySQL baðlantý hatasý ({ex.Number}): {ex.Message}\n\n" +
-                    "Fakülte dýþýndaysanýz Check Point VPN (vpn.uludag.edu.tr) baðlantýnýzýn açýk olduðundan ve dbconfig.json bilgilerinin doðru olduðundan emin olun.",
+                    "Að/VPN baðlantýnýzýn açýk olduðundan ve dbconfig.json bilgilerinin doðru olduðundan emin olun.",
                     "Veritabaný Baðlantý Hatasý",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
